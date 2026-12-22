@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#163f3b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Worship Songbook · Chart library</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="library.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,10 +43,20 @@
 <dialog id="unlock" aria-labelledby="locktitle">
 <button class="icon top" aria-label="Close" id="cancel"><svg><use href="#close"/></svg></button>
 <h2 id="locktitle">Personal access</h2>
-<p>Some arrangements are for personal use. Paste your private songbook link or access code to open them in this tab.</p>
-<form id="login"><input type="password" autocomplete="off" aria-label="Songbook access code" placeholder="Private link or code" id="code" required><button class="solid">Unlock charts</button></form>
+<p>Some arrangements are for personal use. Use your personal link or code to open all charts.</p>
+<form id="login"><input type="password" autocomplete="off" aria-label="Songbook access code" placeholder="Private link or code" id="code" autocapitalize="none" spellcheck="false" required>
+<label class="remember"><input id="remember" type="checkbox" checked>Remember this device</label>
+<small>Anyone using this browser can open the charts until you lock them. Uncheck on shared devices.</small>
+<button class="solid">Unlock charts</button></form>
 <p id="error" role="alert"></p>
 </dialog>
+<dialog id="forget" aria-labelledby="forget-title">
+<h2 id="forget-title">Lock personal charts?</h2>
+<p>This removes saved access in this browser. You’ll need your personal link or code to unlock again.</p>
+<div class="actions"><button id="keep" class="outline">Cancel</button><button id="remove" class="solid">Lock charts</button></div>
+<p role="alert" id="lockError"></p>
+</dialog>
+<div id="status" role="status" hidden></div>
 <dialog id="viewer" aria-labelledby="song">
 <div class="tools"><button id="exit" class="icon" aria-label="Close chart"><svg><use href="#close"/></svg></button><div class="info"><h2 id="song"></h2><div id="edition"></div></div><div id="formats"></div>
 <button id="spread" class="outline"><svg><use href="#book"/></svg><span>Two pages</span></button>

@@ -26,7 +26,7 @@ function render(){
   $('access').ariaLabel=access?'Lock personal charts':'Personal access';
   $('all').ariaPressed=String(!favOnly);
   $('fav').ariaPressed=String(favOnly);
-  $('notice').textContent=access?'Personal charts are open in this tab. Lock them when finished.':'A lock marks charts that need personal access.';
+  $('notice').textContent=remembered?'Access saved in this browser. Lock charts to forget this device.':access?'Personal charts are open in this tab only.':'A lock marks charts that need personal access.';
   for(const b of $('types').children) b.ariaPressed=String(b.dataset.tab===tab);
   const q=normal($('query').value), group=$('group').value, key=$('tone').value;
   const rows=library.filter(r=>(!favOnly||favorites.has(r.id))&&
@@ -93,14 +93,81 @@ async function loadFile(name,key){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),
     additionalData:new TextEncoder().encode(name.slice(0,-4))},key,bytes.slice(12));
 }
+let remembered=false, accessEpoch=0, messageTimer;
+function message(text){
+  clearTimeout(messageTimer);
+  $('status').textContent=text;
+  $('status').hidden=false;
+  messageTimer=setTimeout(()=>{$('status').hidden=true},6500);
+}
+// Persist only the non-extractable decryption key, never the private URL or code.
+function savedKey(action,key){
+  return new Promise((resolve,reject)=>{
+    const open=indexedDB.open('worship-songbook-access',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('keys');
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      try{
+        const tx=db.transaction('keys',action==='get'?'readonly':'readwrite');
+        const store=tx.objectStore('keys');
+        const req=action==='put'?store.put(key,'charts'):store[action]('charts');
+        tx.oncomplete=()=>resolve(req.result);
+        tx.onabort=()=>reject(tx.error);
+      }catch(err){reject(err)}
+      finally{db.close()}
+    };
+  });
+}
 function promptAccess(next){
   pending=next; $('error').textContent=''; $('code').value='';
+  $('remember').checked=true;
   $('unlock').showModal(); $('code').focus();
 }
-$('access').onclick=()=>{if(access){access=null;render()}else promptAccess(null)};
+$('access').onclick=()=>{
+  if(!access)return promptAccess(null);
+  $('lockError').textContent='';
+  $('forget').showModal();
+};
+$('keep').onclick=()=>$('forget').close();
 $('cancel').onclick=()=>$('unlock').close();
 $('unlock').onclose=()=>{$('code').value=''};
-async function unlock(value){
+function lockHere(){
+  accessEpoch++;
+  access=null;remembered=false;pending=null;
+  $('viewer').close();clearChart();
+  $('forget').close();$('unlock').close();
+  render();message('Personal charts locked.');
+}
+const lockSignal='worship-songbook-lock-v1';
+window.addEventListener('storage',e=>{if(e.key===lockSignal)lockHere()});
+$('remove').onclick=async()=>{
+  try{await savedKey('delete')}
+  catch{
+    if(remembered){
+      $('lockError').textContent='Could not remove saved access. Retry or clear site data in your browser.';
+      return;
+    }
+  }
+  lockHere();
+  try{localStorage.setItem(lockSignal,String(Date.now()))}catch{}
+};
+async function restore(){
+  const ticket=++accessEpoch;
+  let key;
+  try{key=await savedKey('get')}catch{return}
+  if(ticket!==accessEpoch)return;
+  if(key && key.type==='secret' && !key.extractable && key.algorithm.name==='AES-GCM'){
+    remembered=true;
+    access=key;
+    $('unlock').close();
+    render();
+    if(pending)request(...pending);
+    pending=null;
+  }else if(remembered)lockHere();
+}
+async function unlock(value,save){
+  const ticket=++accessEpoch;
   try{
     const code=value.trim().split('#access=').pop();
     if(!/^[A-Za-z0-9_-]{22}$/.test(code)) throw Error();
@@ -108,16 +175,29 @@ async function unlock(value){
     const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
     const result=await loadFile('check.bin',key);
     if(new TextDecoder().decode(result)!=='songbook-v1')throw Error();
+    if(ticket!==accessEpoch)return;
+    let saved=false;
+    if(save){
+      try{
+        await savedKey('put',key);
+        saved=!!(await savedKey('get'));
+      }catch{}
+    }
+    if(ticket!==accessEpoch)return;
     access=key;
+    remembered=saved;
     $('unlock').close();render();
+    message(saved?'Access saved in this browser. Use Lock charts to forget it.':
+      save?'Charts open for this tab only. Browser storage is unavailable.':'Charts open for this tab only.');
     if(pending)request(...pending);
     pending=null;
   }catch{
+    if(ticket!==accessEpoch)return;
     if(!$('unlock').open)promptAccess(null);
     $('error').textContent='Could not unlock. Check your private link and internet connection.';
   }
 }
-$('login').onsubmit=e=>{e.preventDefault();unlock($('code').value)};
+$('login').onsubmit=e=>{e.preventDefault();unlock($('code').value,$('remember').checked)};
 function clearChart(){
   epoch++;
   $('pages').replaceChildren();
@@ -182,10 +262,15 @@ function request(r,format){
     }
   });
 }
-const link=location.hash;
-if(link.startsWith('#access=')){
-  history.replaceState(null,'',location.pathname);
-  unlock(link);
+function startAccess(){
+  const link=location.hash;
+  if(link.startsWith('#access=')){
+    history.replaceState(null,'',location.pathname+location.search);
+    unlock(link,true);
+  }else restore();
 }
+window.addEventListener('hashchange',startAccess);
+window.addEventListener('pageshow',event=>{if(event.persisted)restore()});
 render();
+startAccess();
 document.querySelector('.brand').onclick=e=>{e.preventDefault();reset()};

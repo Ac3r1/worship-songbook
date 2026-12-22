@@ -61,8 +61,8 @@ footer button{white-space:nowrap;text-decoration:underline}
 .empty p{margin:12px 0;color:var(--muted)}
 dialog{border:0;color:var(--ink);padding:0}
 dialog::backdrop{background:#0a231fd1}
-#unlock{width:min(92vw,448px);padding:32px;border-radius:18px}
-#unlock p{margin:16px 0;line-height:1.5;color:var(--muted)}
+#unlock,#forget{width:min(92vw,448px);padding:32px;border-radius:18px}
+#unlock p,#forget p{margin:16px 0;line-height:1.5;color:var(--muted)}
 #unlock #error{color:#963c21;margin-bottom:0}
 #unlock .top{position:absolute;top:12px;right:12px}
 .solid{color:white;background:#146755;border-color:#146755}
@@ -125,3 +125,12 @@ h2{font-size:1.14rem}#edition{font-size:.82rem}
 }
 @media(min-width:761px){#banner{background-size:cover;background-position:100% 51%}}
 @media(min-width:761px) and (max-width:970px){#banner{background-size:auto 100%}}
+#login .remember,.actions{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-weight:550}
+.remember input{width:21px;height:21px;margin:0;accent-color:var(--green)}
+#login small{display:block;font-size:.89rem;line-height:1.4;color:var(--muted)}
+#forget .actions{justify-content:flex-end}
+#forget #lockError{color:#963c21}
+#lockError:empty{display:none}
+#status{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:12px;padding:13px 18px;background:var(--ink);color:white;box-shadow:0 2px 12px #0002}
+@media(max-width:430px){#access{font-size:.9rem;gap:5px}#access svg{width:16px}.brand{font-size:1.14rem}.bar{gap:0}#unlock,#forget{padding:26px 20px}}
+@media(max-width:366px){#access svg{display:none}.brand{font-size:1.03rem}#access{font-size:.86rem}}
