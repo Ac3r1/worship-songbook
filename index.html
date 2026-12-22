@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#163f3b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Worship Songbook · Chart library</title>
+<link rel="stylesheet" href="style.css">
+<script src="library.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l3 6.1 6.8 1-4.9 4.8 1.1 6.8-6-3.2-6 3.2 1.1-6.8-4.9-4.8 6.8-1z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="M12.5 11.5 3 21m3-3 2 2m1-5 2 2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q6-1.5 10 2 4-3.5 10-2v16q-5-2-10 1-5-3-10-1zM12 6v15"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M8 18V5l12-2v13M8 9l12-2"/><ellipse cx="5" cy="18" rx="3" ry="2.6"/><ellipse cx="17" cy="16" rx="3" ry="2.6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="./"><svg viewBox="0 0 43 40" aria-hidden="true"><path d="M2 11v21q9-2 19 4 10-6 20-4V11M7 7v20q7 0 14 5 7-5 14-5V7M21 24V2M14 9h14"/></svg>Worship Songbook</a>
+<nav><button id="all" aria-pressed="true"><svg><use href="#music"/></svg>Library</button><button id="fav" aria-pressed="false"><svg><use href="#star"/></svg>Favorites</button></nav>
+<button id="access" class="outline"></button>
+</div></header>
+<main class="wrap">
+<div id="banner">
+<div><h1>Chart library</h1><p id="stats"></p></div>
+</div>
+<section aria-label="Find charts" class="filters">
+<label class="find"><svg><use href="#search"/></svg><input type="search" placeholder="Search songs and arrangements" aria-label="Search songs and arrangements" id="query"></label>
+<label class="pick"><select aria-label="Collection" id="group"><option value="">All collections</option></select></label>
+<label class="pick"><select aria-label="Key" id="tone"><option value="">All keys</option></select></label>
+</section>
+<div class="tabs"><div id="types"><button data-tab="songs" aria-pressed="true">Songs</button><button data-tab="books" aria-pressed="false">Set books</button><button data-tab="open" aria-pressed="false">Public charts</button></div><span aria-live="polite" id="count"></span></div>
+<div id="list"></div>
+<footer><span id="notice"></span><button id="clear">Reset filters</button></footer>
+<noscript>Enable JavaScript to search and read the charts.</noscript>
+</main>
+<dialog id="unlock" aria-labelledby="locktitle">
+<button class="icon top" aria-label="Close" id="cancel"><svg><use href="#close"/></svg></button>
+<h2 id="locktitle">Personal access</h2>
+<p>Some arrangements are for personal use. Paste your private songbook link or access code to open them in this tab.</p>
+<form id="login"><input type="password" autocomplete="off" aria-label="Songbook access code" placeholder="Private link or code" id="code" required><button class="solid">Unlock charts</button></form>
+<p id="error" role="alert"></p>
+</dialog>
+<dialog id="viewer" aria-labelledby="song">
+<div class="tools"><button id="exit" class="icon" aria-label="Close chart"><svg><use href="#close"/></svg></button><div class="info"><h2 id="song"></h2><div id="edition"></div></div><div id="formats"></div>
+<button id="spread" class="outline"><svg><use href="#book"/></svg><span>Two pages</span></button>
+<a class="solid" id="pdf" target="_blank" rel="noopener">PDF</a></div>
+<div id="pages" tabindex="0" aria-label="Chart pages"></div>
+</dialog>
+</body>
+</html>
