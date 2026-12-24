@@ -1,5 +1,27 @@
 const library = [
  {
+  "id": "go-tell-it-on-the-mountain-worship",
+  "title": "Go Tell It on the Mountain",
+  "key": "G",
+  "group": "worship",
+  "rev": "v05",
+  "formats": {
+   "Nashville": [
+    "go-tell-it-on-the-mountain-worship-nashville.pdf.bin",
+    "go-tell-it-on-the-mountain-worship-nashville-1.webp.bin",
+    "go-tell-it-on-the-mountain-worship-nashville-2.webp.bin"
+   ],
+   "Concert": [
+    "go-tell-it-on-the-mountain-worship-concert.pdf.bin",
+    "go-tell-it-on-the-mountain-worship-concert-1.webp.bin",
+    "go-tell-it-on-the-mountain-worship-concert-2.webp.bin"
+   ]
+  },
+  "open": false,
+  "note": "Christmas · Zach Williams · 4/4 · 118 BPM · 1 = G",
+  "book": false
+ },
+ {
   "id": "o-come-all-ye-faithful-his-name-shall-be-worship",
   "title": "O Come All Ye Faithful (His Name Shall Be)",
   "key": "D",
