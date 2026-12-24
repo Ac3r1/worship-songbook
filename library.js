@@ -1,5 +1,29 @@
 const library = [
  {
+  "id": "o-come-all-ye-faithful-his-name-shall-be-worship",
+  "title": "O Come All Ye Faithful (His Name Shall Be)",
+  "key": "D",
+  "group": "worship",
+  "rev": "v02",
+  "formats": {
+   "Nashville": [
+    "o-come-all-ye-faithful-his-name-shall-be-worship-nashville.pdf.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-nashville-1.webp.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-nashville-2.webp.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-nashville-3.webp.bin"
+   ],
+   "Concert": [
+    "o-come-all-ye-faithful-his-name-shall-be-worship-concert.pdf.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-concert-1.webp.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-concert-2.webp.bin",
+    "o-come-all-ye-faithful-his-name-shall-be-worship-concert-3.webp.bin"
+   ]
+  },
+  "open": false,
+  "note": "Christmas · Passion feat. Melodie Malone · 4/4 · 76 BPM · 1 = D",
+  "book": false
+ },
+ {
   "id": "joyful-joyful-we-adore-thee-gospel",
   "title": "Joyful, Joyful, We Adore Thee",
   "key": "C",
